@@ -38,7 +38,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
       </main>
       <div className={styles.wrapper}>
         <iframe
-          src="https://fieldnotesbymitul.substack.com/embed"
+          src="https://typicalmitul.substack.com/embed"
           className={styles.iframe}
           frameBorder="0"
           scrolling="no"
