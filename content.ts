@@ -40,6 +40,24 @@ export const experiences = [
   },
 ];
 
+export const contactNote =
+  "Reach out if you want to talk photography, film, music, or anything you're working on.";
+
+export const contacts = [
+  {
+    label: "Email",
+    handle: "mitulxshah@gmail.com",
+    href: "mailto:mitulxshah@gmail.com",
+  },
+  { label: "X", handle: "@typicalmitul", href: "https://x.com/typicalmitul" },
+  {
+    label: "Instagram",
+    handle: "@typicalmitul",
+    href: "https://instagram.com/typicalmitul",
+  },
+  { label: "GitHub", handle: "mitul-s", href: "https://github.com/mitul-s" },
+];
+
 export const Status = {
   none: "none",
   progress: "progress",

@@ -1,5 +1,12 @@
 import { NextRequest } from "next/server";
-import { experiences, beliefs, bucketList, Status } from "@/content";
+import {
+  experiences,
+  beliefs,
+  bucketList,
+  contactNote,
+  contacts,
+  Status,
+} from "@/content";
 import { blogPosts, getBlogPost } from "@/lib/blog-posts";
 import { MARKDOWN_VARY_HEADER } from "@/lib/content-negotiation";
 import { readFileSync } from "fs";
@@ -135,6 +142,15 @@ ${post.description}
   }
 }
 
+function getContactMarkdown(): string {
+  return `# Contact Mitul Shah
+
+${contactNote}
+
+${contacts.map((contact) => `- ${contact.label}: [${contact.handle}](${contact.href})`).join("\n")}
+`;
+}
+
 function getVisitorsMarkdown(): string {
   return `# Guestbook
 
@@ -157,6 +173,8 @@ export async function GET(request: NextRequest) {
     markdown = getHomeMarkdown();
   } else if (path === "/about") {
     markdown = getAboutMarkdown();
+  } else if (path === "/contact") {
+    markdown = getContactMarkdown();
   } else if (path === "/visitors") {
     markdown = getVisitorsMarkdown();
   } else if (path.startsWith("/p/")) {
