@@ -23,7 +23,7 @@ const roundCoordinates = (data: string) =>
   data.replace(NUMBER, (n) => String(Math.round(Number(n) * 10) / 10));
 
 const SVG_OPEN_TAG = /^\s*<svg\b([^>]*)>/i;
-const PATH_D = /<path\b[^>]*?\sd="([^"]*)"/gi;
+const PATH_D = /<path\b[^<>]*?\sd="([^"]*)"/gi;
 
 function readDimension(attributes: string, name: "width" | "height") {
   const match = attributes.match(new RegExp(`\\s${name}="([^"]*)"`, "i"));
