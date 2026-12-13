@@ -1,7 +1,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
 
-/** Same cookie /api/login has always set; /visitors/gang only checks that it exists. */
+/** Cookie set by /api/login once the admin password is entered. */
 export const ADMIN_COOKIE = "auth";
 
 /**
@@ -15,9 +15,13 @@ export function adminToken(): string | null {
   return createHmac("sha256", secret).update("mitul.ca:admin").digest("hex");
 }
 
-export async function isAdmin(): Promise<boolean> {
+/** Checks a raw cookie value, for callers that read cookies off the request (proxy). */
+export function isAdminToken(value: string | undefined): boolean {
   const token = adminToken();
-  const value = (await cookies()).get(ADMIN_COOKIE)?.value;
   if (!token || !value || value.length !== token.length) return false;
   return timingSafeEqual(Buffer.from(value), Buffer.from(token));
+}
+
+export async function isAdmin(): Promise<boolean> {
+  return isAdminToken((await cookies()).get(ADMIN_COOKIE)?.value);
 }

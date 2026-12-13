@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { useAtom } from "jotai";
 import { useHydrateAtoms } from "jotai/utils";
 import Note from "@/components/visitors/note";
+import { sanitizeSignature } from "@/lib/guestbook-signature";
 import {
   type Entry,
   allEntriesAtom,
@@ -20,15 +21,17 @@ function GuestbookEntries({ initialEntries }: { initialEntries: Entry[] }) {
     // if initialEntries contains an approved entry that matches an entry in
     // localEntries, remove it
     setLocalEntries((prev) =>
-      prev.filter(
-        (localEntry) =>
-          !initialEntries.some(
-            (entry) =>
-              (entry.local_entry_id === localEntry.local_entry_id &&
-                entry.approved) ||
-              (entry.signature === localEntry.signature && entry.approved)
-          )
-      )
+      prev.filter((localEntry) => {
+        // Server signatures arrive sanitized, so compare against the
+        // sanitized form of the locally stored one.
+        const localSignature = sanitizeSignature(localEntry.signature);
+        return !initialEntries.some(
+          (entry) =>
+            entry.approved &&
+            (entry.local_entry_id === localEntry.local_entry_id ||
+              (localSignature !== "" && entry.signature === localSignature))
+        );
+      })
     );
   }, [initialEntries, setLocalEntries]);
 

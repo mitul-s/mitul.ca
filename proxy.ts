@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { ADMIN_COOKIE, isAdminToken } from "@/lib/admin-auth";
 import {
   MARKDOWN_VARY_HEADER,
   isLLMAgent,
@@ -11,9 +12,12 @@ export function proxy(request: NextRequest) {
   const acceptHeader = request.headers.get("accept");
   const { pathname } = request.nextUrl;
 
-  // Auth check for /visitors/gang routes
-  const isAuthenticated = request.cookies.get("auth");
-  if (!isAuthenticated && pathname.startsWith("/visitors/gang")) {
+  // Auth check for /visitors/gang routes: the cookie must carry the signed
+  // admin token, not just exist.
+  if (
+    pathname.startsWith("/visitors/gang") &&
+    !isAdminToken(request.cookies.get(ADMIN_COOKIE)?.value)
+  ) {
     return NextResponse.redirect(new URL("/visitors/login", request.url));
   }
 

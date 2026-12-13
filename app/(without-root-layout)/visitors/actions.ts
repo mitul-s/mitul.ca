@@ -1,7 +1,12 @@
 "use server";
 
+import { createElement } from "react";
+import { after } from "next/server";
+import { Resend } from "resend";
 import { z } from "zod";
 import { saveGuestbookEntry } from "@/app/actions";
+import { EmailTemplate } from "@/components/email-template";
+import { sanitizeSignature } from "@/lib/guestbook-signature";
 import { sql } from "@vercel/postgres";
 
 const GuestbookEntrySchema = z.object({
@@ -25,7 +30,9 @@ export async function validateAndSaveEntry(
   validateOnly = false
 ) {
   try {
-    GuestbookEntrySchema.parse(Object.fromEntries(formData));
+    const { created_by, entry } = GuestbookEntrySchema.parse(
+      Object.fromEntries(formData)
+    );
 
     if (validateOnly) {
       return { success: true };
@@ -33,7 +40,9 @@ export async function validateAndSaveEntry(
 
     await saveGuestbookEntry("", formData);
 
-    sendEmail(formData);
+    // Runs after the response is sent; after() keeps the function alive
+    // until the email goes out.
+    after(() => notifyNewEntry({ created_by, entry }));
 
     return { success: true };
   } catch (error) {
@@ -47,22 +56,23 @@ export async function validateAndSaveEntry(
   }
 }
 
-async function sendEmail(formData: FormData) {
+async function notifyNewEntry(entry: { created_by: string; entry: string }) {
   try {
-    const response = await fetch("https://mitul.ca/api/send", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ entry: Object.fromEntries(formData) }),
-      keepalive: true,
+    // Created here rather than at module scope: the constructor throws without
+    // RESEND_API_KEY, which would take down the whole /visitors page.
+    const resend = new Resend(process.env.RESEND_API_KEY);
+    const { error } = await resend.emails.send({
+      from: "Guestbook <hi@daybloom.app>",
+      to: ["mitulxshah@gmail.com"],
+      subject: "New Submission!",
+      react: createElement(EmailTemplate, { entry }),
     });
 
-    if (!response.ok) {
-      console.error("Failed to send email:", await response.text());
+    if (error) {
+      console.error("Failed to send guestbook email:", error);
     }
   } catch (error) {
-    console.error("Error sending email:", error);
+    console.error("Error sending guestbook email:", error);
   }
 }
 
@@ -76,5 +86,10 @@ export const getGuestbookEntries = async () => {
   LIMIT 30;
   `;
 
-  return rows;
+  // Clean on the server so the client gets the small, safe version instead of
+  // the raw drawing-pad markup.
+  return rows.map((row) => ({
+    ...row,
+    signature: sanitizeSignature(row.signature),
+  }));
 };

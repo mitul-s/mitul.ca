@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { sanitizeSignature } from "@/lib/guestbook-signature";
 
 export default function StaticNote({
   name,
@@ -9,14 +10,16 @@ export default function StaticNote({
   content: string;
   signature: string | null;
 }) {
+  const safeSignature = sanitizeSignature(signature);
+
   return (
     <div className="h-full w-full rounded-lg border border-black/10 bg-gray-1 px-2.5 pt-2.5 pb-3 text-gray-12 shadow-sm transition-shadow duration-300 ease-out hover:shadow-md">
-      {signature ? (
+      {safeSignature ? (
         <div className="relative flex items-center justify-center overflow-hidden rounded-[4px] border border-gray-6 bg-gray-3">
           <div
             className="z-10 object-contain"
-            // biome-ignore lint/security/noDangerouslySetInnerHtml: signature SVG is user-generated but sanitized on save
-            dangerouslySetInnerHTML={{ __html: signature }}
+            // biome-ignore lint/security/noDangerouslySetInnerHtml: rebuilt from path data by sanitizeSignature
+            dangerouslySetInnerHTML={{ __html: safeSignature }}
           />
           <Image
             src="/images/33.jpeg"

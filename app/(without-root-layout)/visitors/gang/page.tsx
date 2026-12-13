@@ -1,7 +1,8 @@
 import ApproveButton from "@/components/visitors/approve-btn";
+import { isAdmin } from "@/lib/admin-auth";
+import { sanitizeSignature } from "@/lib/guestbook-signature";
 
 import { sql } from "@vercel/postgres";
-import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 
@@ -14,10 +15,7 @@ export default function ProtectedPage() {
 }
 
 async function AuthenticatedContent() {
-  const cookieStore = await cookies();
-  const isAuthenticated = cookieStore.get("auth");
-
-  if (!isAuthenticated) {
+  if (!(await isAdmin())) {
     redirect("/visitors/login");
   }
 
@@ -60,8 +58,8 @@ async function GuestbookEntries() {
       <div className="border border-gray-6 bg-gray-3 rounded-[3px] flex items-center justify-center overflow-hidden">
         <div
           className="object-contain"
-          // biome-ignore lint/security/noDangerouslySetInnerHtml: <explanation>
-          dangerouslySetInnerHTML={{ __html: entry.signature }}
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: rebuilt from path data by sanitizeSignature
+          dangerouslySetInnerHTML={{ __html: sanitizeSignature(entry.signature) }}
         />
       </div>
       <div className="w-full text-sm break-words mt-1.5">
