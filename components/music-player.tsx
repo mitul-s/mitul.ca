@@ -17,27 +17,32 @@ const MusicPlayer = async () => {
   ]);
 
   return (
-    <div className="grid grid-cols-2 min-md:grid-cols-3 gap-x-4 gap-y-4 my-4">
+    <div className="grid grid-cols-2 min-md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] gap-x-4 gap-y-4 my-4">
       <NowPlayingClient initial={song} />
       <Link
         href={`https://literal.club/ms/book/${reading.slug}`}
         target="_blank"
-        className="flex flex-row items-center gap-x-1.5 w-fit overflow-hidden group"
+        className="flex flex-row items-center gap-x-1.5 min-w-0 group"
       >
-        <div className="rounded-md border border-gray-6 h-16 w-16 aspect-square relative">
+        <div className="rounded-md border border-gray-6 size-16 relative shrink-0">
           <Image
             src={reading.cover}
             fill
-            alt="Album cover"
-            className="object-cover"
+            alt="Book cover"
+            className="object-cover object-top"
             quality={40}
           />
         </div>
-        <div className="flex flex-col gap-y-1 justify-center leading-none">
-          <span className="font-medium text-accent truncate max-w-20 min-md:max-w-32 group-hover:underline">
+        <div className="flex flex-col gap-y-1 justify-center leading-none min-w-0">
+          <span
+            className="font-medium text-accent leading-tight line-clamp-2 group-hover:underline"
+            title={reading.title}
+          >
             {reading.title}
           </span>
-          <span className="text-sm">{reading.author}</span>
+          <span className="text-sm truncate" title={reading.author}>
+            {reading.author}
+          </span>
         </div>
       </Link>
       <HeartRate initial={heartRate} />

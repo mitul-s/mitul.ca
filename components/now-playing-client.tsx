@@ -54,11 +54,16 @@ export default function NowPlayingClient({ initial }: { initial: any }) {
           quality={40}
         />
       </div>
-      <div className="flex flex-col gap-y-1 justify-center leading-none min-w-0">
-        <span className="font-medium text-accent truncate" title={track.title}>
+      <div className="min-w-0 flex flex-col gap-y-1 justify-center leading-none">
+        <span
+          className="font-medium text-accent leading-tight line-clamp-2"
+          title={track.title}
+        >
           {track.title}
         </span>
-        <span className="text-sm">{track.artist}</span>
+        <span className="text-sm truncate" title={track.artist}>
+          {track.artist}
+        </span>
       </div>
     </div>
   );
