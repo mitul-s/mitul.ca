@@ -1,0 +1,37 @@
+.strike,
+.note {
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .location:hover .strike,
+  .location:hover .note {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .strike {
+      stroke-dasharray: 100;
+      stroke-dashoffset: 100;
+      transition: stroke-dashoffset 300ms ease, opacity 300ms ease;
+    }
+
+    .location:hover .strike {
+      stroke-dashoffset: 0;
+      transition-duration: 150ms;
+    }
+
+    .note path {
+      /* A little extra gap hides both round caps before the pen touches down. */
+      stroke-dasharray: 1 1.2;
+      stroke-dashoffset: 1.1;
+      transition: stroke-dashoffset 0s 150ms;
+    }
+
+    .location:hover .note path {
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset var(--duration) ease var(--start);
+    }
+  }
+}

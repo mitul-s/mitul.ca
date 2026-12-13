@@ -1,12 +1,7 @@
 import { Suspense } from "react";
-import localFont from "next/font/local";
 import FooterDate from "./footer-date";
-
-// Caveat subsetted to just the glyphs in "forever Toronto, Canada" (7 KB)
-const caveat = localFont({
-  src: "../../public/font/Caveat-subset.woff2",
-  weight: "600",
-});
+import Handwriting from "./handwriting";
+import styles from "./footer.module.css";
 
 const Footer = () => {
   return (
@@ -22,7 +17,7 @@ const Footer = () => {
           <div className="h-px bg-gray-2/40" aria-hidden />
           <p className="whitespace-nowrap">
             With love, from{" "}
-            <span className="group relative inline-block">
+            <span className={`${styles.location} relative inline-block`}>
               <span className="relative inline-block">
                 New York City.
                 <svg
@@ -38,15 +33,12 @@ const Footer = () => {
                     strokeWidth="5"
                     strokeLinecap="round"
                     pathLength={100}
-                    className="opacity-0 group-hover:opacity-100 [stroke-dasharray:100] [stroke-dashoffset:100] transition-[stroke-dashoffset,opacity] duration-300 ease-out group-hover:duration-150 group-hover:[stroke-dashoffset:0]"
+                    className={styles.strike}
                   />
                 </svg>
               </span>
-              <span
-                className={`${caveat.className} pointer-events-none absolute bottom-full left-1/2 mb-1 -translate-x-1/2 whitespace-nowrap text-[15px] opacity-0 transition-opacity duration-300 group-hover:duration-150 group-hover:opacity-100`}
-              >
-                forever Toronto, Canada
-              </span>
+              <span className="sr-only"> forever Toronto, Canada</span>
+              <Handwriting />
             </span>
           </p>
         </div>
