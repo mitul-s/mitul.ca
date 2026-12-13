@@ -12,7 +12,7 @@ function getHomeMarkdown(): string {
 
 > Design engineer, photographer, and a bit more.
 
-Crafting memorable interfaces with deep attention to detail. I dedicate most my time to continuous learning and refining my skillset.
+Crafting memorable interfaces with deep attention to detail. I dedicate most of my time to continuous learning and refining my skillset.
 
 ## Experience
 

@@ -123,7 +123,7 @@ export default function Home() {
             <span>Photographer, design engineer, and a bit more.</span>
             <p className="mt-4">
               Crafting memorable interfaces with a deep attention to detail. I
-              dedicate most my time to continuous learning and refining my
+              dedicate most of my time to continuous learning and refining my
               skillset.
             </p>
             <p className="mt-2">
@@ -186,7 +186,7 @@ export default function Home() {
           <DottedSpacer className="my-0" />
           <Project
             title="Montreal in Motion"
-            description="A documentation of the brutalist and distinctly designed metro stations. The project uses CSS 3D transforms and noise to mirror the architecutral character of the spaces."
+            description="A documentation of the brutalist and distinctly designed metro stations. The project uses CSS 3D transforms and noise to mirror the architectural character of the spaces."
             hrefs={{
               live: "https://typicalmitul.com/montreal-in-motion",
               code: "https://github.com/mitul-s/typicalmitul.com",
@@ -204,7 +204,7 @@ export default function Home() {
             <div className="flex flex-col gap-y-1.5 px-4">
               <p>
                 I've built up my craft as a photographer over a number of years
-                and thrived in turning it into an indepedent business.
+                and thrived in turning it into an independent business.
               </p>
               <span>
                 <span className="font-medium">

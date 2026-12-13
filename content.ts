@@ -83,7 +83,7 @@ export const bucketList = [
     status: Status.none,
   },
   {
-    item: "Do a backflip in every contintent",
+    item: "Do a backflip on every continent",
     status: Status.none,
   },
   {
