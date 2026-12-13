@@ -4,8 +4,9 @@ import { cn } from "@/lib/utils";
 import styles from "./visitors.module.css";
 import Image from "next/image";
 import Drag from "./drag";
-import React from "react";
+import React, { useMemo } from "react";
 import { motion } from "motion/react";
+import { sanitizeSignature } from "@/lib/guestbook-signature";
 
 const Note = React.memo(
   ({
@@ -23,6 +24,11 @@ const Note = React.memo(
     initialY?: number;
     seed?: string;
   }) => {
+    const safeSignature = useMemo(
+      () => sanitizeSignature(signature),
+      [signature]
+    );
+
     return (
       <Drag
         className={cn("z-10 max-w-[200px]")}
@@ -39,7 +45,7 @@ const Note = React.memo(
             styles.note
           )}
         >
-          {signature ? (
+          {safeSignature ? (
             <div
               className={cn(
                 "border border-gray-6 bg-gray-3 rounded-[4px] flex items-center justify-center overflow-hidden relative"
@@ -47,8 +53,8 @@ const Note = React.memo(
             >
               <div
                 className="object-contain z-10"
-                // biome-ignore lint/security/noDangerouslySetInnerHtml: <explanation>
-                dangerouslySetInnerHTML={{ __html: signature }}
+                // biome-ignore lint/security/noDangerouslySetInnerHtml: rebuilt from path data by sanitizeSignature
+                dangerouslySetInnerHTML={{ __html: safeSignature }}
               />
               <Image
                 src="/images/33.jpeg"

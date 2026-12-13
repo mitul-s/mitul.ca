@@ -21,10 +21,13 @@ const ApproveButton = ({ id }: { id: string }) => {
     setActiveAction(type);
     startTransition(async () => {
       try {
-        if (type === "approve") {
-          await approveGuestbookEntry(id);
-        } else {
-          await declineGuestbookEntry(id);
+        const result =
+          type === "approve"
+            ? await approveGuestbookEntry(id)
+            : await declineGuestbookEntry(id);
+        if (!result.ok) {
+          router.push("/visitors/login");
+          return;
         }
         setLocalEntries((prev) => prev.filter((entry) => entry.id !== id));
         setDone(true);
