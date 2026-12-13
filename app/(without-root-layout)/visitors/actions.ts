@@ -6,6 +6,7 @@ import { Resend } from "resend";
 import { z } from "zod";
 import { saveGuestbookEntry } from "@/app/actions";
 import { EmailTemplate } from "@/components/email-template";
+import { sanitizeSignature } from "@/lib/guestbook-signature";
 import { sql } from "@vercel/postgres";
 
 const GuestbookEntrySchema = z.object({
@@ -85,5 +86,10 @@ export const getGuestbookEntries = async () => {
   LIMIT 30;
   `;
 
-  return rows;
+  // Clean on the server so the client gets the small, safe version instead of
+  // the raw drawing-pad markup.
+  return rows.map((row) => ({
+    ...row,
+    signature: sanitizeSignature(row.signature),
+  }));
 };

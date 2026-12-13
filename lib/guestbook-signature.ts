@@ -8,11 +8,19 @@
  *
  * Runs on save and again on render, so rows stored before this existed are
  * cleaned too.
+ *
+ * Coordinates are also rounded to a tenth of a pixel. The drawing pad emits
+ * ~15 decimal places per number, which made signatures ~70% larger than they
+ * need to be; moving a point by at most 0.05px isn't visible.
  */
 
 // Path commands, numbers, separators. No quotes or angle brackets.
 const PATH_DATA = /^[MmLlHhVvCcSsQqTtAaZz0-9eE.,+\-\s]+$/;
 const DIMENSION = /^\d{1,5}(?:\.\d+)?(?:px)?$/;
+const NUMBER = /-?\d+(?:\.\d+)?(?:e[-+]?\d+)?/gi;
+
+const roundCoordinates = (data: string) =>
+  data.replace(NUMBER, (n) => String(Math.round(Number(n) * 10) / 10));
 
 const SVG_OPEN_TAG = /^\s*<svg\b([^>]*)>/i;
 const PATH_D = /<path\b[^>]*?\sd="([^"]*)"/gi;
@@ -34,7 +42,7 @@ export function sanitizeSignature(raw: unknown): string {
 
   const paths = Array.from(raw.matchAll(PATH_D), (match) => match[1].trim())
     .filter((data) => data && PATH_DATA.test(data))
-    .map((data) => `<path d="${data}"></path>`);
+    .map((data) => `<path d="${roundCoordinates(data)}"></path>`);
 
   const size = [
     width ? ` width="${width}"` : "",
