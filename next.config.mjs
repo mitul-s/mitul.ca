@@ -9,6 +9,7 @@ const config = {
   partialPrefetching: true,
   experimental: {
     mdxRs: true,
+    agentUpgrade: "security",
   },
   // async redirects() {
   //   return [
