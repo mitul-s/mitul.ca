@@ -116,7 +116,7 @@ export default function Home() {
         </nav>
 
         <Section title=" ">
-          <div className="px-4 min-md:pt-8 pb-6 col-start-2">
+          <div className="px-4 min-md:pt-8 col-start-2">
             <h1 className="font-medium flex items-center gap-x-1.5 text-[24px]">
               Mitul Shah
             </h1>
@@ -132,11 +132,7 @@ export default function Home() {
                 doing what I can't
               </VideoHoverPreview>
             </p>
-            <span className="font-medium text-sm tracking-tight mt-4 -mb-2 block">
-              Currently
-            </span>
-            <MusicPlayer />
-            <div className="flex gap-x-2">
+            <div className="flex gap-x-2 mt-4">
               <Link
                 href="/visitors"
                 className="rounded-4 bg-accent transition hover:bg-accent/90 text-light-green font-medium px-2 py-1 flex gap-x-1.5 items-center"
@@ -154,6 +150,7 @@ export default function Home() {
                 />
               </Link>
             </div>
+            <MusicPlayer />
           </div>
         </Section>
         <Section title="Experience">
