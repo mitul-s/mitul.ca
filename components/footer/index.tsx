@@ -21,19 +21,14 @@ const Footer = () => {
               <span className="relative inline-block">
                 New York City.
                 <svg
-                  className="pointer-events-none absolute left-0 top-1/2 h-[0.5em] w-full -translate-y-1/2 overflow-visible"
+                  className={`${styles.strike} pointer-events-none absolute -left-[4%] top-1/2 h-[0.5em] w-[108%] -translate-y-1/2`}
                   viewBox="0 0 100 10"
                   preserveAspectRatio="none"
                   aria-hidden
                 >
                   <path
-                    d="M2 7 C 20 3, 40 8, 58 5 S 85 6, 98 4"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="5"
-                    strokeLinecap="round"
-                    pathLength={100}
-                    className={styles.strike}
+                    fill="currentColor"
+                    d="M1 7 Q3 5 12 5 C34 4 61 5 83 2.5 Q96 1 100 1 Q95 3 83 4.5 C55 8 31 6.5 12 8 Q-2 10 1 7Z"
                   />
                 </svg>
               </span>

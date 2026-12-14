@@ -11,15 +11,20 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
+    .location {
+      --strike-duration: 200ms;
+      --pen-lift: 100ms;
+      --writing-time-scale: 0.9;
+    }
+
     .strike {
-      stroke-dasharray: 100;
-      stroke-dashoffset: 100;
-      transition: stroke-dashoffset 300ms ease, opacity 300ms ease;
+      clip-path: inset(0 100% 0 0);
+      transition: opacity 150ms ease, clip-path 0s 150ms;
     }
 
     .location:hover .strike {
-      stroke-dashoffset: 0;
-      transition-duration: 150ms;
+      clip-path: inset(0);
+      transition: clip-path var(--strike-duration) ease;
     }
 
     .note path {
@@ -31,7 +36,10 @@
 
     .location:hover .note path {
       stroke-dashoffset: 0;
-      transition: stroke-dashoffset var(--duration) ease var(--start);
+      transition: stroke-dashoffset calc(var(--duration) * var(--writing-time-scale)) ease;
+      transition-delay: calc(
+        var(--strike-duration) + var(--pen-lift) + var(--start) * var(--writing-time-scale)
+      );
     }
   }
 }
