@@ -64,7 +64,7 @@ const MusicPlayer = async () => {
         <span className="font-medium">Resting</span>
         <StatValue>{sleep?.duration}</StatValue>
         <span className="text-sm justify-self-end">
-          {sleep ? (sleep.stale ? sleep.dateLabel : "last night") : null}
+          {sleep ? (sleep.stale ? sleep.dateLabel : "Last night") : null}
         </span>
         <span className="font-medium">Walking</span>
         <StatValue>
